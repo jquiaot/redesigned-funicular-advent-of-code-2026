@@ -6,13 +6,13 @@ from collections import defaultdict
 class Light:
     def __init__(self, id: int):
         self.id = id
-        self.neighbors = dict()
+        self.neighbors = set()
     def connect(self, light: Light):
-        self.neighbors[light.id] = light
+        self.neighbors.add(light)
     def disconnect(self, light: Light):
-        self.neighbors.pop(light.id)
+        self.neighbors.remove(light)
     def disconnect_from_neighbors(self):
-        for n in self.neighbors.values():
+        for n in self.neighbors:
             n.disconnect(self)
         self.neighbors.clear()
     def __str__(self):
@@ -40,9 +40,8 @@ def solve(fn: str) -> None:
                 neighbor = add_light(int(neighbor_str), lights)
                 light.connect(neighbor)
                 neighbor.connect(light)
-    print(lights)
-    print(len(lights))
-
+    # print(lights)
+    # print(len(lights))
     # for light in lights.values():
     #     print(f"Light {light.id} has {len(light.neighbors)} neighbors")
 
@@ -80,7 +79,7 @@ def solve(fn: str) -> None:
             print(fours.pop().id)
             break
         else:
-            print(f"fours has {len(fours)} lights")
+            # print(f"fours has {len(fours)} lights")
             for light in twos:
                 light.disconnect_from_neighbors()
             for light in threes:
